@@ -428,17 +428,50 @@ body{font-family:var(--font);background:var(--bg);color:var(--text-primary);font
 
   <section class="bento">
 
-    <!-- HERO — Escenarios deportivos -->
-    <a href="https://naowee-tech.github.io/naowee-test-escenarios/escenario-08-dashboard.html" class="bcard bcard--hero bento__hero" data-module="escenarios">
+    <!-- HERO — Gestión de usuarios -->
+    <a href="#" class="bcard bcard--hero bento__hero" data-module="usuarios">
       <span class="bcard__accent"></span>
       <span class="bcard__crest">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 6v6c0 5 3.5 9.5 8 10 4.5-.5 8-5 8-10V6z"/></svg>
-        Inventario nacional
+        Identidades SUID
       </span>
       <span class="bcard__eyebrow">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
         Módulo destacado
       </span>
+      <div class="bcard__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </div>
+      <h3 class="bcard__title">Gestión de usuarios</h3>
+      <p class="bcard__desc">Administra perfiles, roles, permisos y entidades vinculadas al Sistema Único de Información del Deporte.</p>
+      <div class="bcard__stats">
+        <div class="bstat">
+          <span class="bstat__num bstat__num--accent">184</span>
+          <span class="bstat__lbl">Funcionarios</span>
+        </div>
+        <div class="bstat">
+          <span class="bstat__num">7</span>
+          <span class="bstat__lbl">Roles</span>
+        </div>
+        <div class="bstat">
+          <span class="bstat__num">32</span>
+          <span class="bstat__lbl">Entidades vinculadas</span>
+        </div>
+      </div>
+      <span class="bcard__cta">
+        Ingresar al módulo
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </span>
+    </a>
+
+    <!-- Escenarios deportivos -->
+    <a href="https://naowee-tech.github.io/naowee-test-escenarios/escenario-08-dashboard.html" class="bcard bcard--medium bento__top-right" data-module="escenarios">
+      <span class="bcard__accent"></span>
       <div class="bcard__icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 21h18"/>
@@ -448,29 +481,25 @@ body{font-family:var(--font);background:var(--bg);color:var(--text-primary);font
         </svg>
       </div>
       <h3 class="bcard__title">Escenarios deportivos</h3>
-      <p class="bcard__desc">Mapa nacional de sedes con estados de revisión, georreferenciación y registros oficiales del SUID.</p>
+      <p class="bcard__desc">Mapa nacional de sedes y registros oficiales.</p>
       <div class="bcard__stats">
         <div class="bstat">
           <span class="bstat__num bstat__num--accent">2.847</span>
-          <span class="bstat__lbl">Sedes registradas</span>
+          <span class="bstat__lbl">Sedes</span>
         </div>
         <div class="bstat">
           <span class="bstat__num">32</span>
           <span class="bstat__lbl">Departamentos</span>
         </div>
-        <div class="bstat">
-          <span class="bstat__num">94<span style="font-size:18px">%</span></span>
-          <span class="bstat__lbl">Cobertura</span>
-        </div>
       </div>
       <span class="bcard__cta">
-        Ingresar al módulo
+        Ingresar
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </span>
     </a>
 
     <!-- Eventos deportivos -->
-    <a href="https://naowee-tech.github.io/naowee-test-digitacion/eventos.html" class="bcard bcard--medium bento__top-right" data-module="eventos">
+    <a href="https://naowee-tech.github.io/naowee-test-digitacion/eventos.html" class="bcard bcard--medium bcard--blue bento__bottom-right" data-module="eventos">
       <span class="bcard__accent"></span>
       <div class="bcard__icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -491,35 +520,6 @@ body{font-family:var(--font);background:var(--bg);color:var(--text-primary);font
         <div class="bstat">
           <span class="bstat__num">348</span>
           <span class="bstat__lbl">Atletas</span>
-        </div>
-      </div>
-      <span class="bcard__cta">
-        Ingresar
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </span>
-    </a>
-
-    <!-- Gestión de usuarios -->
-    <a href="#" class="bcard bcard--medium bcard--blue bento__bottom-right" data-module="usuarios">
-      <span class="bcard__accent"></span>
-      <div class="bcard__icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-          <circle cx="9" cy="7" r="4"/>
-          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-        </svg>
-      </div>
-      <h3 class="bcard__title">Gestión de usuarios</h3>
-      <p class="bcard__desc">Perfiles, roles y permisos de funcionarios SUID.</p>
-      <div class="bcard__stats">
-        <div class="bstat">
-          <span class="bstat__num bstat__num--accent">184</span>
-          <span class="bstat__lbl">Funcionarios</span>
-        </div>
-        <div class="bstat">
-          <span class="bstat__num">7</span>
-          <span class="bstat__lbl">Roles</span>
         </div>
       </div>
       <span class="bcard__cta">
