@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SUID — Panel Ejecutivo Ministra del Deporte</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared/design-system.css"/>
+<style>
+:root{
+  --naranja:#FF7500; --azul:#002B5B;
+  --text-primary:#282834; --text-secondary:#646587;
+  --accent:#d74009;
+  --green:#1f8923; --green-bg:#e6f4e7; --green-border:#b7dfb9;
+  --surface:#ffffff; --bg:#fafbfc;
+  --border:#e7e9f3; --border-dark:#d0d4e6;
+  --header-h:88px;
+  --radius-sm:6px; --radius-md:8px; --radius-lg:12px; --radius-xl:20px; --radius-full:9999px;
+  --font:'Inter',sans-serif;
+  --shadow-card:0 0 2px rgba(145,158,171,.2),0 12px 24px -4px rgba(145,158,171,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text-primary);font-size:14px;-webkit-font-smoothing:antialiased}
+
+/* ═══ TOP HEADER (logo izquierda + user-chip derecha) ═══ */
+.top-header{
+  height:var(--header-h);background:var(--surface);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;flex-shrink:0;position:sticky;top:0;z-index:100;
+}
+.top-header__brand{display:flex;align-items:center;gap:18px}
+.logo-ministerio{height:48px;width:auto;display:block}
+.logo-sep{width:1px;height:40px;background:var(--border)}
+.logo-suid{height:44px;width:auto;display:block}
+
+.top-header__actions{display:flex;align-items:center;gap:14px}
+
+.user-chip{
+  display:flex;align-items:center;gap:10px;
+  border:1px solid var(--border);border-radius:var(--radius-full);
+  padding:6px 14px 6px 6px;cursor:pointer;background:#fff;
+  transition:background .15s,border-color .15s;
+}
+.user-chip:hover{background:#f5f6fa;border-color:var(--border-dark)}
+.ava{position:relative}
+.ava-ring{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,#002B5B 0%,#1a4480 100%);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;letter-spacing:.5px;
+}
+.ava-dot{
+  position:absolute;bottom:-1px;right:-1px;
+  width:11px;height:11px;background:var(--green);
+  border:2px solid #fff;border-radius:50%;
+}
+.user-info{display:flex;flex-direction:column;gap:1px;text-align:left}
+.user-name{font-size:13px;font-weight:700;color:var(--text-primary);line-height:16px}
+.user-role{font-size:11px;color:var(--text-secondary);line-height:14px}
+.user-chip__chevron{margin-left:2px;color:var(--text-secondary)}
+.user-chip__chevron svg{width:14px;height:14px;transition:transform .2s}
+.user-chip.open .user-chip__chevron svg{transform:rotate(180deg)}
+
+.user-menu-wrap{position:relative}
+.user-menu{
+  position:absolute;top:calc(100% + 8px);right:0;
+  min-width:240px;background:#fff;
+  border:1px solid var(--border);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-card);
+  padding:8px;z-index:200;
+  opacity:0;transform:translateY(-6px);pointer-events:none;
+  transition:opacity .18s,transform .18s;
+}
+.user-menu.open{opacity:1;transform:translateY(0);pointer-events:auto}
+.user-menu__header{
+  padding:12px 12px 10px;border-bottom:1px solid var(--border);
+  margin-bottom:6px;display:flex;flex-direction:column;gap:2px;
+}
+.user-menu__name{font-size:13px;font-weight:700;color:var(--text-primary)}
+.user-menu__email{font-size:12px;color:var(--text-secondary)}
+.user-menu__item{
+  display:flex;align-items:center;gap:10px;
+  width:100%;padding:10px 12px;
+  background:none;border:none;cursor:pointer;
+  font-family:var(--font);font-size:13px;font-weight:500;
+  color:var(--text-primary);text-align:left;
+  border-radius:var(--radius-sm);
+  transition:background .12s;
+}
+.user-menu__item:hover{background:#f5f6fa}
+.user-menu__item svg{width:16px;height:16px;color:var(--text-secondary);flex-shrink:0}
+.user-menu__item--danger{color:var(--accent)}
+.user-menu__item--danger svg{color:var(--accent)}
+.user-menu__item--danger:hover{background:#fff0ee}
+
+/* ═══ PAGE ═══ */
+.page{padding:56px 32px 80px;max-width:1320px;margin:0 auto}
+
+.hero{text-align:center;display:flex;flex-direction:column;gap:14px;margin-bottom:48px;animation:fadeInUp .5s cubic-bezier(.4,0,.2,1)}
+.hero__eyebrow{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  align-self:center;
+  padding:6px 14px;border-radius:9999px;
+  background:linear-gradient(135deg,#fff3e6 0%,#fffbf6 100%);
+  border:1px solid #ffd9b3;
+  font-size:11px;font-weight:700;letter-spacing:.6px;
+  color:#d74009;text-transform:uppercase;
+}
+.hero__eyebrow svg{width:14px;height:14px}
+.hero__title{
+  font-size:36px;font-weight:400;line-height:42px;
+  color:var(--text-primary);letter-spacing:-.5px;
+}
+.hero__title strong{font-weight:700}
+.hero__subtitle{
+  font-size:16px;font-weight:400;line-height:24px;
+  color:var(--text-secondary);max-width:580px;margin:0 auto;
+}
+
+/* ═══ BENTO GRID ═══ */
+.bento{
+  display:grid;
+  grid-template-columns:1.65fr 1fr;
+  grid-template-rows:minmax(220px,1fr) minmax(220px,1fr) auto;
+  gap:18px;
+  max-width:1240px;margin:0 auto;
+}
+.bento__hero{grid-column:1;grid-row:1 / 3}
+.bento__top-right{grid-column:2;grid-row:1}
+.bento__bottom-right{grid-column:2;grid-row:2}
+.bento__soon-1{grid-column:1;grid-row:3}
+.bento__soon-2{grid-column:2;grid-row:3}
+
+/* ═══ BASE CARD ═══ */
+.bcard{
+  position:relative;
+  display:flex;flex-direction:column;
+  padding:28px 28px 24px;
+  background:#fff;border:1px solid var(--border);
+  border-radius:24px;
+  text-decoration:none;color:inherit;cursor:pointer;
+  overflow:hidden;
+  transition:transform .3s cubic-bezier(.4,0,.2,1),box-shadow .3s,border-color .2s;
+  animation:fadeInUp .55s cubic-bezier(.4,0,.2,1) backwards;
+}
+.bcard:nth-child(1){animation-delay:.05s}
+.bcard:nth-child(2){animation-delay:.10s}
+.bcard:nth-child(3){animation-delay:.15s}
+.bcard:nth-child(4){animation-delay:.22s}
+.bcard:nth-child(5){animation-delay:.27s}
+
+.bcard__accent{
+  position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,#FF7500 0%,#d74009 100%);
+  transform-origin:left;transform:scaleX(0);
+  transition:transform .35s cubic-bezier(.4,0,.2,1);
+}
+.bcard:hover{
+  transform:translateY(-4px);
+  border-color:#ffd9b3;
+  box-shadow:0 0 2px rgba(145,158,171,.18),0 24px 40px -12px rgba(215,64,9,.18);
+}
+.bcard:hover .bcard__accent{transform:scaleX(1)}
+
+.bcard__eyebrow{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10px;font-weight:700;letter-spacing:1.4px;
+  color:var(--text-secondary);text-transform:uppercase;
+  margin-bottom:14px;
+}
+.bcard__eyebrow svg{width:12px;height:12px}
+
+.bcard__icon{
+  width:52px;height:52px;border-radius:14px;
+  background:linear-gradient(135deg,#fff3e6 0%,#fffbf6 100%);
+  color:#d74009;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:transform .35s cubic-bezier(.4,0,.2,1),background .25s;
+  margin-bottom:18px;
+}
+.bcard__icon svg{width:26px;height:26px}
+.bcard:hover .bcard__icon{
+  transform:scale(1.06) rotate(-3deg);
+  background:linear-gradient(135deg,#ffe1c4 0%,#fff3e6 100%);
+}
+
+.bcard__title{
+  font-size:20px;font-weight:700;line-height:26px;
+  color:var(--text-primary);margin-bottom:8px;
+  letter-spacing:-.2px;
+}
+.bcard__desc{
+  font-size:13px;font-weight:400;line-height:19px;
+  color:var(--text-secondary);
+}
+
+.bcard__stats{
+  display:flex;align-items:baseline;gap:18px;
+  margin-top:18px;padding-top:16px;
+  border-top:1px solid var(--border);
+}
+.bstat{display:flex;flex-direction:column;gap:2px}
+.bstat__num{
+  font-size:22px;font-weight:700;line-height:24px;
+  color:var(--text-primary);
+  font-variant-numeric:tabular-nums;letter-spacing:-.3px;
+}
+.bstat__num--accent{color:var(--accent)}
+.bstat__lbl{
+  font-size:11px;font-weight:500;color:var(--text-secondary);
+  letter-spacing:.3px;
+}
+
+.bcard__cta{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:auto;padding-top:18px;
+  font-size:13px;font-weight:700;color:var(--accent);
+  transition:gap .2s;
+}
+.bcard__cta svg{width:16px;height:16px;transition:transform .2s}
+.bcard:hover .bcard__cta{gap:10px}
+.bcard:hover .bcard__cta svg{transform:translateX(2px)}
+
+/* ═══ HERO CARD (Escenarios) ═══ */
+.bcard--hero{
+  background:
+    radial-gradient(circle at 90% 110%,rgba(255,117,0,.10) 0%,rgba(255,117,0,0) 55%),
+    linear-gradient(180deg,#ffffff 0%,#fffbf6 100%);
+  border-color:#ffe1c4;
+  padding:36px 36px 32px;
+}
+.bcard--hero::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;
+  width:55%;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(circle at 1px 1px,rgba(215,64,9,.18) 1px,transparent 0);
+  background-size:18px 18px;
+  mask-image:radial-gradient(ellipse at 80% 100%,#000 0%,transparent 70%);
+  -webkit-mask-image:radial-gradient(ellipse at 80% 100%,#000 0%,transparent 70%);
+}
+.bcard--hero .bcard__crest{
+  position:absolute;top:24px;right:28px;z-index:2;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 12px;border-radius:9999px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+  border:1px solid #ffd9b3;
+  font-size:10px;font-weight:700;letter-spacing:.8px;
+  color:#d74009;text-transform:uppercase;
+}
+.bcard--hero .bcard__crest svg{width:12px;height:12px}
+.bcard--hero .bcard__icon{
+  width:64px;height:64px;border-radius:18px;
+  background:linear-gradient(135deg,#FF7500 0%,#d74009 100%);
+  color:#fff;
+  box-shadow:0 12px 24px -8px rgba(215,64,9,.45);
+}
+.bcard--hero .bcard__icon svg{width:32px;height:32px}
+.bcard:hover.bcard--hero .bcard__icon{
+  background:linear-gradient(135deg,#FF8a1a 0%,#e84a13 100%);
+}
+.bcard--hero .bcard__title{font-size:26px;line-height:32px;letter-spacing:-.4px}
+.bcard--hero .bcard__desc{font-size:14px;line-height:21px;max-width:60%;position:relative;z-index:2}
+.bcard--hero .bcard__stats{
+  margin-top:auto;padding-top:24px;
+  position:relative;z-index:2;
+}
+.bcard--hero .bstat__num{font-size:28px;line-height:30px}
+
+/* ═══ MEDIUM CARDS ═══ */
+.bcard--medium{padding:24px 24px 22px}
+.bcard--medium .bcard__icon{width:46px;height:46px;border-radius:12px;margin-bottom:14px}
+.bcard--medium .bcard__icon svg{width:22px;height:22px}
+.bcard--medium .bcard__title{font-size:17px;line-height:22px}
+.bcard--medium .bcard__stats{padding-top:12px;margin-top:14px}
+.bcard--medium .bstat__num{font-size:18px;line-height:20px}
+
+.bcard--blue .bcard__icon{
+  background:linear-gradient(135deg,#eef5ff 0%,#f7faff 100%);
+  color:#1f78d1;
+}
+.bcard--blue:hover .bcard__icon{
+  background:linear-gradient(135deg,#d9e9ff 0%,#eef5ff 100%);
+}
+.bcard--blue .bstat__num--accent{color:#1f78d1}
+.bcard--blue .bcard__cta{color:#1f78d1}
+.bcard--blue:hover{
+  border-color:#bcd6f5;
+  box-shadow:0 0 2px rgba(145,158,171,.18),0 24px 40px -12px rgba(31,120,209,.16);
+}
+.bcard--blue .bcard__accent{background:linear-gradient(90deg,#1f78d1 0%,#0d5ba8 100%)}
+
+/* ═══ DISABLED / SOON CARDS ═══ */
+.bcard--disabled{
+  cursor:not-allowed;
+  background:#f5f6fa;
+  border-color:var(--border);
+}
+.bcard--disabled:hover{
+  transform:none;
+  box-shadow:none;
+  border-color:var(--border);
+}
+.bcard--disabled:hover .bcard__accent{transform:scaleX(0)}
+.bcard--disabled:hover .bcard__icon{transform:none;background:#e7e9f3}
+.bcard--disabled .bcard__icon{
+  background:#e7e9f3;color:#8b8fa6;
+  width:44px;height:44px;border-radius:12px;margin-bottom:0;
+}
+.bcard--disabled .bcard__icon svg{width:22px;height:22px}
+.bcard--disabled .bcard__title{color:#646587;font-size:16px}
+.bcard--disabled .bcard__desc{color:#8b8fa6;font-size:12px;line-height:17px}
+.bcard--disabled{
+  flex-direction:row;align-items:center;gap:18px;
+  padding:20px 22px;
+}
+.bcard--disabled .bcard__body-soon{flex:1;display:flex;flex-direction:column;gap:4px}
+
+.bcard__soon-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:5px 10px;border-radius:9999px;
+  background:#fff3e6;color:#d74009;
+  font-size:10px;font-weight:700;letter-spacing:.5px;
+  text-transform:uppercase;
+  border:1px solid #ffd9b3;
+  flex-shrink:0;
+}
+.bcard__soon-badge::before{
+  content:'';width:6px;height:6px;border-radius:50%;background:#d74009;
+  animation:pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.5;transform:scale(1.3)}
+}
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:1024px){
+  .bento{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:16px}
+  .bento__hero{grid-column:1 / -1;grid-row:auto}
+  .bento__top-right{grid-column:1;grid-row:auto}
+  .bento__bottom-right{grid-column:2;grid-row:auto}
+  .bento__soon-1{grid-column:1;grid-row:auto}
+  .bento__soon-2{grid-column:2;grid-row:auto}
+  .bcard--hero .bcard__desc{max-width:100%}
+  .bcard--hero::after{width:35%}
+}
+@media(max-width:720px){
+  .top-header{padding:0 20px;height:72px}
+  .logo-ministerio{height:40px}
+  .logo-suid{height:36px}
+  .user-info{display:none}
+  .page{padding:40px 20px 60px}
+  .hero__title{font-size:28px;line-height:34px}
+  .bento{grid-template-columns:1fr;gap:14px}
+  .bento__hero,.bento__top-right,.bento__bottom-right,.bento__soon-1,.bento__soon-2{grid-column:1;grid-row:auto}
+  .bcard--hero{padding:28px 24px 24px}
+  .bcard--hero .bcard__title{font-size:22px;line-height:28px}
+  .bcard--hero .bcard__crest{position:static;align-self:flex-start;margin-bottom:14px}
+  .bcard--disabled{flex-direction:row}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ TOP HEADER ═══ -->
+<header class="top-header">
+  <div class="top-header__brand">
+    <img src="shared/logos/ministerio.svg" alt="Ministerio del Deporte" class="logo-ministerio"/>
+    <div class="logo-sep"></div>
+    <img src="shared/logos/suid.png" alt="SUID" class="logo-suid"/>
+  </div>
+
+  <div class="top-header__actions">
+    <div class="user-menu-wrap">
+      <div class="user-chip" id="userChip">
+        <div class="ava">
+          <div class="ava-ring">M</div>
+          <div class="ava-dot"></div>
+        </div>
+        <div class="user-info">
+          <span class="user-name">Ministra del Deporte</span>
+          <span class="user-role">Despacho Ministerial</span>
+        </div>
+        <span class="user-chip__chevron">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </span>
+      </div>
+
+      <div class="user-menu" id="userMenu" role="menu">
+        <div class="user-menu__header">
+          <span class="user-menu__name">Ministra del Deporte</span>
+          <span class="user-menu__email">ministra@mindeporte.gov.co</span>
+        </div>
+        <button class="user-menu__item" type="button" role="menuitem">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Mi perfil
+        </button>
+        <button class="user-menu__item" type="button" role="menuitem">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Configuración
+        </button>
+        <button class="user-menu__item user-menu__item--danger" type="button" role="menuitem" id="logoutBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Cerrar sesión
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══ PAGE ═══ -->
+<main class="page">
+
+  <section class="hero">
+    <span class="hero__eyebrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.3l-4.8 2.6.9-5.4L4.2 7.7l5.4-.8z"/></svg>
+      Panel Ejecutivo
+    </span>
+    <h1 class="hero__title">Bienvenida, <strong>Ministra&nbsp;👋</strong></h1>
+    <p class="hero__subtitle">Selecciona el módulo correspondiente para continuar con la gestión del Sistema Único de Información del Deporte.</p>
+  </section>
+
+  <section class="bento">
+
+    <!-- HERO — Gestión de usuarios -->
+    <a href="#" class="bcard bcard--hero bento__hero" data-module="usuarios">
+      <span class="bcard__accent"></span>
+      <span class="bcard__crest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 6v6c0 5 3.5 9.5 8 10 4.5-.5 8-5 8-10V6z"/></svg>
+        Identidades SUID
+      </span>
+      <span class="bcard__eyebrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        Módulo destacado
+      </span>
+      <div class="bcard__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </div>
+      <h3 class="bcard__title">Gestión de usuarios</h3>
+      <p class="bcard__desc">Administra perfiles, roles, permisos y entidades vinculadas al Sistema Único de Información del Deporte.</p>
+      <div class="bcard__stats">
+        <div class="bstat">
+          <span class="bstat__num bstat__num--accent">184</span>
+          <span class="bstat__lbl">Funcionarios</span>
+        </div>
+        <div class="bstat">
+          <span class="bstat__num">7</span>
+          <span class="bstat__lbl">Roles</span>
+        </div>
+        <div class="bstat">
+          <span class="bstat__num">32</span>
+          <span class="bstat__lbl">Entidades vinculadas</span>
+        </div>
+      </div>
+      <span class="bcard__cta">
+        Ingresar al módulo
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </span>
+    </a>
+
+    <!-- Escenarios deportivos -->
+    <a href="https://naowee-tech.github.io/naowee-test-escenarios/escenario-08-dashboard.html" class="bcard bcard--medium bento__top-right" data-module="escenarios">
+      <span class="bcard__accent"></span>
+      <div class="bcard__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 21h18"/>
+          <path d="M5 21V8l7-5 7 5v13"/>
+          <path d="M9 12h6"/>
+          <path d="M9 16h6"/>
+        </svg>
+      </div>
+      <h3 class="bcard__title">Escenarios deportivos</h3>
+      <p class="bcard__desc">Mapa nacional de sedes y registros oficiales.</p>
+      <div class="bcard__stats">
+        <div class="bstat">
+          <span class="bstat__num bstat__num--accent">2.847</span>
+          <span class="bstat__lbl">Sedes</span>
+        </div>
+        <div class="bstat">
+          <span class="bstat__num">32</span>
+          <span class="bstat__lbl">Departamentos</span>
+        </div>
+      </div>
+      <span class="bcard__cta">
+        Ingresar
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </span>
+    </a>
+
+    <!-- Eventos deportivos -->
+    <a href="https://naowee-tech.github.io/naowee-test-digitacion/eventos.html" class="bcard bcard--medium bcard--blue bento__bottom-right" data-module="eventos">
+      <span class="bcard__accent"></span>
+      <div class="bcard__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 2v4"/>
+          <path d="M16 2v4"/>
+          <rect x="3" y="6" width="18" height="15" rx="2"/>
+          <path d="M3 11h18"/>
+          <circle cx="12" cy="16" r="2"/>
+        </svg>
+      </div>
+      <h3 class="bcard__title">Eventos deportivos</h3>
+      <p class="bcard__desc">Competencias en tiempo real con digitadores y coordinadores.</p>
+      <div class="bcard__stats">
+        <div class="bstat">
+          <span class="bstat__num bstat__num--accent">12</span>
+          <span class="bstat__lbl">Eventos activos</span>
+        </div>
+        <div class="bstat">
+          <span class="bstat__num">348</span>
+          <span class="bstat__lbl">Atletas</span>
+        </div>
+      </div>
+      <span class="bcard__cta">
+        Ingresar
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </span>
+    </a>
+
+    <!-- Proyectos e inspección (disabled) -->
+    <div class="bcard bcard--disabled bento__soon-1" data-module="proyectos">
+      <div class="bcard__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3L22 4"/>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+        </svg>
+      </div>
+      <div class="bcard__body-soon">
+        <h3 class="bcard__title">Gestión de proyectos e inspección</h3>
+        <p class="bcard__desc">Seguimiento de proyectos de infraestructura e inspecciones en campo.</p>
+      </div>
+      <span class="bcard__soon-badge">Muy pronto</span>
+    </div>
+
+    <!-- Vigilancia y control (disabled) -->
+    <div class="bcard bcard--disabled bento__soon-2" data-module="vigilancia">
+      <div class="bcard__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+      <div class="bcard__body-soon">
+        <h3 class="bcard__title">Vigilancia y control</h3>
+        <p class="bcard__desc">Auditoría y supervisión de entidades, ligas y federaciones.</p>
+      </div>
+      <span class="bcard__soon-badge">Muy pronto</span>
+    </div>
+
+  </section>
+</main>
+
+<script>
+/* User-chip dropdown menu */
+(function(){
+  const chip = document.getElementById('userChip');
+  const menu = document.getElementById('userMenu');
+  const logoutBtn = document.getElementById('logoutBtn');
+
+  function close(){
+    chip.classList.remove('open');
+    menu.classList.remove('open');
+  }
+  function toggle(e){
+    e.stopPropagation();
+    const isOpen = chip.classList.toggle('open');
+    menu.classList.toggle('open', isOpen);
+  }
+
+  chip.addEventListener('click', toggle);
+
+  document.addEventListener('click', e => {
+    if(!menu.contains(e.target) && !chip.contains(e.target)) close();
+  });
+
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape') close();
+  });
+
+  logoutBtn.addEventListener('click', () => {
+    close();
+    window.location.href = 'index.html';
+  });
+})();
+
+/* Disabled cards: prevent navigation + subtle shake */
+(function(){
+  const disabled = document.querySelectorAll('.bcard--disabled');
+  disabled.forEach(card => {
+    card.addEventListener('click', e => {
+      e.preventDefault();
+      card.animate(
+        [{transform:'translateX(0)'},{transform:'translateX(-3px)'},{transform:'translateX(3px)'},{transform:'translateX(-2px)'},{transform:'translateX(0)'}],
+        {duration:300,easing:'ease'}
+      );
+    });
+  });
+})();
+
+/* Usuarios: aún sin destino real → toast suave */
+(function(){
+  const usuarios = document.querySelector('[data-module="usuarios"]');
+  if(!usuarios) return;
+  usuarios.addEventListener('click', e => {
+    e.preventDefault();
+    alert('Módulo Gestión de Usuarios — En construcción. Pronto disponible.');
+  });
+})();
+</script>
+
+</body>
+</html>
