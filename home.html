@@ -381,8 +381,27 @@ body{font-family:var(--font);background:var(--bg);color:var(--text-primary);font
   .user-info{display:none}
   .page{padding:40px 20px 60px}
   .hero__title{font-size:28px;line-height:34px}
-  .bento{grid-template-columns:1fr;gap:14px}
-  .bento__hero,.bento__top-right,.bento__bottom-right,.bento__soon-1,.bento__soon-2{grid-column:1;grid-row:auto}
+  /* Force single-column stack across ALL bento variants on mobile.
+     Variant rules use higher specificity (.bento--N-active .bento__X),
+     so we must match that specificity to override grid placement. */
+  .bento,
+  .bento--1-active,
+  .bento--2-active{grid-template-columns:1fr;grid-template-rows:auto;gap:14px}
+  .bento .bento__hero,
+  .bento .bento__top-right,
+  .bento .bento__bottom-right,
+  .bento .bento__soon-1,
+  .bento .bento__soon-2,
+  .bento--1-active .bento__hero,
+  .bento--1-active .bento__top-right,
+  .bento--1-active .bento__bottom-right,
+  .bento--1-active .bento__soon-1,
+  .bento--1-active .bento__soon-2,
+  .bento--2-active .bento__hero,
+  .bento--2-active .bento__top-right,
+  .bento--2-active .bento__bottom-right,
+  .bento--2-active .bento__soon-1,
+  .bento--2-active .bento__soon-2{grid-column:1;grid-row:auto}
   .bcard--hero{padding:28px 24px 24px}
   .bcard--hero .bcard__title{font-size:22px;line-height:28px}
   .bcard--hero .bcard__crest{position:static;align-self:flex-start;margin-bottom:14px}
