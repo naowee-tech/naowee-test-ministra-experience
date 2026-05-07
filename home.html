@@ -132,6 +132,30 @@ body{font-family:var(--font);background:var(--bg);color:var(--text-primary);font
 .bento__soon-1{grid-column:1;grid-row:3}
 .bento__soon-2{grid-column:2;grid-row:3}
 
+/* ── Variant: 2 modules active (Usuarios + Escenarios) ── */
+.bento--2-active{
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:minmax(280px,1fr) auto;
+}
+.bento--2-active .bento__hero{grid-column:1;grid-row:1}
+.bento--2-active .bento__top-right{grid-column:2;grid-row:1}
+.bento--2-active .bento__bottom-right{display:none}
+.bento--2-active .bento__soon-1{grid-column:1;grid-row:2}
+.bento--2-active .bento__soon-2{grid-column:2;grid-row:2}
+
+/* ── Variant: 1 module active (only Usuarios) ── */
+.bento--1-active{
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:minmax(300px,1fr) auto;
+}
+.bento--1-active .bento__hero{grid-column:1 / -1;grid-row:1}
+.bento--1-active .bento__top-right,
+.bento--1-active .bento__bottom-right{display:none}
+.bento--1-active .bento__soon-1{grid-column:1;grid-row:2}
+.bento--1-active .bento__soon-2{grid-column:2;grid-row:2}
+.bento--1-active .bcard--hero .bcard__desc{max-width:90%}
+.bento--1-active .bcard--hero::after{width:35%}
+
 /* ═══ BASE CARD ═══ */
 .bcard{
   position:relative;
@@ -562,6 +586,15 @@ body{font-family:var(--font);background:var(--bg);color:var(--text-primary);font
 </main>
 
 <script>
+/* Apply bento variant from URL param (?mods=1|2|3) */
+(function(){
+  const mods = parseInt(new URLSearchParams(location.search).get('mods')) || 3;
+  const bento = document.querySelector('.bento');
+  if(!bento) return;
+  if(mods === 1) bento.classList.add('bento--1-active');
+  else if(mods === 2) bento.classList.add('bento--2-active');
+})();
+
 /* User-chip dropdown menu */
 (function(){
   const chip = document.getElementById('userChip');
